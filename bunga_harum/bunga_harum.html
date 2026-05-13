@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunga Harum – Parfum Original</title>
+    <link rel="stylesheet" href="bunga_harum.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <img src="logo.png" alt="Logo Bunga Harum" class="logo-img">
+
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Cari parfum favoritmu...">
+                <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="cart" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i> Keranjang
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ Parfum Original Terpercaya</div>
+            <h1>Aroma yang <span>TAHAN LAMA</span><br>Hingga 24 Jam</h1>
+            <p>aneka parfum pilihan dengan kualitas terjamin dan harga terbaik. Pengiriman ke seluruh Indonesia.</p>
+            <button class="cta-btn" onclick="scrollToProducts()">Jelajahi Koleksi</button>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <span class="section-label">✦ Temukan Pilihan Anda</span>
+            <h2>Kategori Parfum</h2>
+        </div>
+        <div class="category-grid">
+            <!-- dimuat JS -->
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="productsSection">
+        <div class="section-header">
+            <span class="section-label">✦ Koleksi Unggulan</span>
+            <h2>Produk Terlaris</h2>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <!-- dimuat JS -->
+        </div>
+    </section>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+            <h2><i class="fas fa-shopping-bag"></i> Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <span>Total Belanja</span>
+                <span>Rp <span id="totalPrice">0</span></span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">
+                <i class="fab fa-whatsapp"></i> Lanjutkan ke Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- ORDER MODAL (Formulir Pembelian) -->
+    <div class="order-modal" id="orderModal">
+        <div class="order-content">
+            <div class="order-header">
+                <h2>📋 Detail Pesanan</h2>
+                <span class="close-order" onclick="closeOrderModal()">&times;</span>
+            </div>
+            <div class="order-body">
+
+                <!-- Info produk / ringkasan -->
+                <div id="orderSummary"></div>
+
+                <!-- Form -->
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="buyerName" placeholder="Masukkan nama lengkap Anda">
+                </div>
+
+                <div class="form-group">
+                    <label>No. WhatsApp</label>
+                    <input type="tel" id="buyerPhone" placeholder="Contoh: 08123456789">
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat Pengiriman Lengkap</label>
+                    <textarea id="buyerAddress" placeholder="Jl. Contoh No. 10, Kel. ..., Kec. ..., Kota ..., Provinsi ..., Kode Pos ..."></textarea>
+                </div>
+
+                <!-- Total -->
+                <div class="total-box" id="totalBox">
+                    <span class="total-label">Total Pembayaran</span>
+                    <span class="total-amount" id="grandTotal">Rp 0</span>
+                </div>
+
+                <button class="wa-btn" onclick="sendToWhatsApp()">
+                    <i class="fab fa-whatsapp wa-icon"></i>
+                    Pesan via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Memuat produk...</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Bunga Harum</div>
+            <p>Parfum Original 100% | Pengiriman Seluruh Indonesia</p>
+            <p>Hubungi kami: <a href="https://wa.me/6281573910644">+62 882-1522-3755</a></p>
+            <p style="margin-top:1rem; font-size:12px; opacity:0.5;">© 2026 Bunga Harum. UMKM Indonesia jaya.</p>
+        </div>
+    </footer>
+
+    <script src="bunga_harum.js"></script>
+</body>
+
+</html>
